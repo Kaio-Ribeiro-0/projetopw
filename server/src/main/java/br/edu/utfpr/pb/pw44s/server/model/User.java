@@ -1,6 +1,5 @@
 package br.edu.utfpr.pb.pw44s.server.model;
 
-import br.edu.utfpr.pb.pw44s.server.annotation.UniqueUsername;
 import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.NotNull;
@@ -31,7 +30,6 @@ public class User implements UserDetails {
     @NotNull
     @Size(min = 4, max = 50)
     @Column(length = 50)
-    @UniqueUsername
     private String username;
 
     @NotNull

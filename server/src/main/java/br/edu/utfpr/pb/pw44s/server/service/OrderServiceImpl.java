@@ -19,15 +19,18 @@ public class OrderServiceImpl implements IOrderService {
     private final AddressRepository addressRepository;
     private final ProductRepository productRepository;
     private final AuthService authService;
+    private final IShippingService shippingService;
 
     public OrderServiceImpl(OrderRepository orderRepository,
                             AddressRepository addressRepository,
                             ProductRepository productRepository,
-                            AuthService authService) {
+                            AuthService authService,
+                            IShippingService shippingService) {
         this.orderRepository = orderRepository;
         this.addressRepository = addressRepository;
         this.productRepository = productRepository;
         this.authService = authService;
+        this.shippingService = shippingService;
     }
 
     @Override
@@ -43,6 +46,7 @@ public class OrderServiceImpl implements IOrderService {
         order.setUser(user);
         order.setAddress(address);
         order.setDateTime(LocalDateTime.now());
+        order.setShipping(shippingService.calculateByState(address.getState()));
 
         for (OrderItems item : order.getOrderItems()) {
             Long productId = item.getProduct().getId();

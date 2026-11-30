@@ -24,12 +24,14 @@ public class AddressController {
         this.addressMapper = addressMapper;
     }
 
+    // POST http://localhost:8080/addresses  (precisa de token)
     @PostMapping
     public ResponseEntity<AddressDTO> save(@RequestBody @Valid AddressDTO addressDTO) {
         Address addressSaved = addressService.save(addressMapper.toEntity(addressDTO));
         return ResponseEntity.status(HttpStatus.CREATED).body(addressMapper.toDTO(addressSaved));
     }
 
+    // GET http://localhost:8080/addresses  (precisa de token)
     @GetMapping
     public ResponseEntity<List<AddressDTO>> findAll() {
         return ResponseEntity.ok(
@@ -40,6 +42,7 @@ public class AddressController {
         );
     }
 
+    // GET http://localhost:8080/addresses/1  (precisa de token)
     @GetMapping("{id}")
     public ResponseEntity<AddressDTO> findById(@PathVariable Long id) {
         Address address = addressService.findByIdAndAuthenticatedUser(id);

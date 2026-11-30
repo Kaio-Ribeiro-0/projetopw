@@ -24,12 +24,14 @@ public class OrderController {
         this.orderMapper = orderMapper;
     }
 
+    // POST http://localhost:8080/orders  (precisa de token) - finalizar compra
     @PostMapping
     public ResponseEntity<OrderDTO> save(@RequestBody @Valid OrderDTO orderDTO) {
         Order orderSaved = orderService.save(orderMapper.toEntity(orderDTO));
         return ResponseEntity.status(HttpStatus.CREATED).body(orderMapper.toDTO(orderSaved));
     }
 
+    // GET http://localhost:8080/orders  (precisa de token) - pedidos do usuário logado
     @GetMapping
     public ResponseEntity<List<OrderDTO>> findAll() {
         return ResponseEntity.ok(
@@ -40,6 +42,7 @@ public class OrderController {
         );
     }
 
+    // GET http://localhost:8080/orders/1  (precisa de token) - só se o pedido for do usuário
     @GetMapping("{id}")
     public ResponseEntity<OrderDTO> findById(@PathVariable Long id) {
         Order order = orderService.findByIdAndAuthenticatedUser(id);

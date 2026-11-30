@@ -8,6 +8,7 @@ import org.mapstruct.MappingConstants;
 
 @Mapper(componentModel = MappingConstants.ComponentModel.SPRING)
 public interface CategoryMapper {
+
     CategoryDTO toDto(Category category);
     Category toEntity(CategoryDTO dto);
 }

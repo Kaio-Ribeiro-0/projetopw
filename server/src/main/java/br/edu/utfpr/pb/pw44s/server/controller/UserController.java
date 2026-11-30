@@ -28,6 +28,4 @@ public class UserController {
         userService.save(user);
         log.info("User created: {}", user.getUsername());
     }
-
-
 }

@@ -25,6 +25,7 @@ public class AuthService implements UserDetailsService {
         }
         return user;
     }
+
     public User getAuthenticatedUser() {
         String username = SecurityContextHolder.getContext().getAuthentication().getName();
         return userRepository.findUserByUsername(username);
